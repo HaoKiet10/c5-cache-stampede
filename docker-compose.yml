@@ -1,0 +1,27 @@
+# Redis (L2 cache + lock) and PostgreSQL (the "slow" database).
+# Images are pinned by digest so every re-run uses the exact same server builds.
+#   redis:8.10    -> Redis 8.10.3
+#   postgres:18   -> PostgreSQL 18.7
+services:
+  redis:
+    image: redis:8.10@sha256:91cc9227bca4d2f717b1ad33d2ebba8127c16b0c2ca731dd9e6010d7629227a5
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:56379:6379"   # unusual host port, so it never collides with another Redis
+
+  postgres:
+    image: postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench
+    command: ["postgres", "-c", "max_connections=200"]
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bench -d bench"]
+      interval: 2s
+      timeout: 2s
+      retries: 30

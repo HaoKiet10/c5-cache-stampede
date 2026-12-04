@@ -1,0 +1,19 @@
+{
+  "name": "c5-cache-stampede",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CSC13114 seminar C5: multi-layer caching and cache stampede, measured",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "measure": "node src/measure.js",
+    "measure:quick": "node src/measure.js --runs 1",
+    "summarize": "node src/summarize.js"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "redis": "6.4.0"
+  }
+}

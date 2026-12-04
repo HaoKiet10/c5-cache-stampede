@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "session": "2026-12-03T15-44-25-655Z",
+    "startedAt": "2026-12-03T15:44:25.875Z",
+    "runs": 1,
+    "configs": [
+      "L1L2-singleflight"
+    ],
+    "bench": {
+      "instances": 4,
+      "basePort": 3101,
+      "rate": 1000,
+      "durationMs": 20000,
+      "updateAtMs": 4000,
+      "expireAtMs": 12000,
+      "l1TtlMs": 5000,
+      "l1Stagger": true,
+      "l2TtlMs": 30000,
+      "dbDelayMs": 200,
+      "dbPoolSize": 10,
+      "lockTtlMs": 3000,
+      "lockPollMs": 25,
+      "lockWaitMaxMs": 3000,
+      "requestTimeoutMs": 10000,
+      "redisUrl": "redis://127.0.0.1:56379",
+      "pgUrl": "postgres://bench:bench@127.0.0.1:55432/bench",
+      "cacheKey": "product:1"
+    },
+    "machine": {
+      "platform": "Windows_NT 10.0.26200 x64",
+      "cpu": "AMD Ryzen 7 260 w/ Radeon 780M Graphics",
+      "logicalCpus": 16,
+      "memGB": 23
+    },
+    "versions": {
+      "node": "v24.21.0",
+      "redis": "8.10.3",
+      "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "docker": "29.8.0",
+      "npmRedis": "6.4.0",
+      "npmPg": "8.23.1"
+    }
+  },
+  "table": {
+    "DB queries": {
+      "L1L2-singleflight": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      }
+    },
+    "peak DB demand": {
+      "L1L2-singleflight": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      }
+    },
+    "slow requests (>100 ms)": {
+      "L1L2-singleflight": {
+        "median": 30,
+        "min": 30,
+        "max": 30,
+        "digits": 0
+      }
+    },
+    "L1 hit %": {
+      "L1L2-singleflight": {
+        "median": 99.61,
+        "min": 99.61,
+        "max": 99.61,
+        "digits": 1
+      }
+    },
+    "L2 hit %": {
+      "L1L2-singleflight": {
+        "median": 29.87,
+        "min": 29.87,
+        "max": 29.87,
+        "digits": 1
+      }
+    },
+    "p50 ms (after expiry)": {
+      "L1L2-singleflight": {
+        "median": 0.3,
+        "min": 0.3,
+        "max": 0.3,
+        "digits": 1
+      }
+    },
+    "p95 ms (after expiry)": {
+      "L1L2-singleflight": {
+        "median": 0.5,
+        "min": 0.5,
+        "max": 0.5,
+        "digits": 1
+      }
+    },
+    "p99 ms (after expiry)": {
+      "L1L2-singleflight": {
+        "median": 0.7,
+        "min": 0.7,
+        "max": 0.7,
+        "digits": 1
+      }
+    },
+    "max ms (after expiry)": {
+      "L1L2-singleflight": {
+        "median": 214.4,
+        "min": 214.4,
+        "max": 214.4,
+        "digits": 0
+      }
+    },
+    "p50 ms (whole run)": {
+      "L1L2-singleflight": {
+        "median": 0.3,
+        "min": 0.3,
+        "max": 0.3,
+        "digits": 2
+      }
+    },
+    "Redis commands": {
+      "L1L2-singleflight": {
+        "median": 80,
+        "min": 80,
+        "max": 80,
+        "digits": 0
+      }
+    },
+    "stale responses": {
+      "L1L2-singleflight": {
+        "median": 2883,
+        "min": 2883,
+        "max": 2883,
+        "digits": 0
+      }
+    },
+    "stale window ms": {
+      "L1L2-singleflight": {
+        "median": 4758,
+        "min": 4758,
+        "max": 4758,
+        "digits": 0
+      }
+    },
+    "errors": {
+      "L1L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      }
+    },
+    "lock timeouts": {
+      "L1L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      }
+    },
+    "max send lag ms": {
+      "L1L2-singleflight": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "digits": 0
+      }
+    }
+  },
+  "perRun": {
+    "L1L2-singleflight": {
+      "config": {
+        "id": "L1L2-singleflight",
+        "l1": true,
+        "protect": "singleflight"
+      },
+      "n": 1,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19923,
+            "l2": 23,
+            "db": 1,
+            "sf": 53,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.61,
+          "l2HitPct": 29.87,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12520,
+          "lastDbEndMs": 12732,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 0.3,
+            "p95": 0.6,
+            "p99": 0.8,
+            "max": 214.4
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 0.3,
+            "p95": 0.5,
+            "p99": 0.7,
+            "max": 214.4
+          },
+          "slowRequests": 30,
+          "staleResponses": 2883,
+          "staleWindowMs": 4758,
+          "redisCommands": 80,
+          "maxSendLagMs": 4
+        }
+      ]
+    }
+  }
+}
