@@ -1,0 +1,13 @@
+<section id="recommend">
+<p class="eyebrow">RECOMMENDATION</p>
+<h2>Start with single-flight</h2>
+<div class="rec">
+<div class="rec-row rise" style="--i:0"><p class="rec-when">Always</p><p class="rec-what">Single-flight in each server: 212 → 4 queries, slowest 1050 → 218 ms, no extra Redis traffic.</p></div>
+<div class="rec-row rise" style="--i:1"><p class="rec-when">If data may be ~5 s stale</p><p class="rec-what">Add an L1 layer: Redis commands 20,006 → 118 per run, p50 1.6 → 0.7 ms.</p></div>
+<div class="rec-row rise" style="--i:2"><p class="rec-when">Only with many servers or a very costly query</p><p class="rec-what">Add a Redis lock: 4 → 1 query, for +28 ms and polling traffic.</p></div>
+</div>
+<p class="dont"><b>When not to bother:</b> cheap queries, keys that are not hot, and data that must never be stale (no L1).</p>
+<p class="footer">C5 · Cache stampede · REPORT.md §5</p>
+<p class="pageno"></p>
+<aside>[Member 1] Our recommendation. Always put single-flight on the cache-miss path: it removed 98 percent of the stampede and cost nothing we could measure. Add an in-memory layer if your data can be a few seconds out of date. Add a Redis lock only when the number of servers times the query cost actually hurts your database: with 4 servers it saved 3 queries and cost 28 ms. And if the query is cheap or the key is not hot, none of this is worth the complexity.</aside>
+</section>

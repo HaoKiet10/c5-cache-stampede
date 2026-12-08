@@ -1,0 +1,15 @@
+<section id="limits" class="alt">
+<p class="eyebrow">LIMITS</p>
+<h2>What would change the result</h2>
+<ul class="limits">
+<li>One laptop: no real network between servers, Redis and PostgreSQL</li>
+<li>pg_sleep holds a connection but uses no CPU or disk, unlike a real slow query</li>
+<li>One hot key, one load (1000 req/s), one query cost (200 ms)</li>
+<li>Servers assumed out of phase; deployed together, L1 alone does not help</li>
+<li>A crashed lock holder was not tested: waiters would wait up to 3 s</li>
+<li>The baseline varies run to run: 207–219, and 206 in a fresh-copy check</li>
+</ul>
+<p class="footer">C5 · Cache stampede · REPORT.md §6</p>
+<p class="pageno"></p>
+<aside>[Member 2] What would change our result. Everything ran on one laptop. Our slow query is a sleep, so it does not load the database the way a real query would. We measured one key, one load and one query cost. We assumed the servers’ caches are out of phase. We did not crash the lock holder. And the baseline count moves by a few queries per run, so compare a re-run to about 210, not an exact number.</aside>
+</section>

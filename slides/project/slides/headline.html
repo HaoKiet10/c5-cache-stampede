@@ -1,0 +1,13 @@
+<section id="headline">
+<p class="eyebrow">DB QUERIES FIRED BY ONE EXPIRY · REDIS ONLY · MEDIAN OF 5 RUNS</p>
+<h2>One expiry: 212 queries, or just 1 with a lock</h2>
+<div class="hl-row">
+<div class="hl bad rise" style="--i:0"><p class="hl-label">no protection</p><p class="hl-n">212</p><div class="hl-bar"><div style="width:100%"></div></div><p class="hl-range">range 207–219</p></div>
+<div class="hl good rise" style="--i:1"><p class="hl-label">single-flight</p><p class="hl-n">4</p><div class="hl-bar"><div style="width:1.9%"></div></div><p class="hl-range">one per server · all 5 runs</p></div>
+<div class="hl good rise" style="--i:2"><p class="hl-label">Redis lock</p><p class="hl-n">1</p><div class="hl-bar"><div style="width:0.5%"></div></div><p class="hl-range">one for all 4 servers · all 5 runs</p></div>
+</div>
+<p class="small">Bars drawn to the same scale: 212 fills the bar.</p>
+<p class="footer">C5 · Cache stampede · results/2026-12-03T15-45-49-808Z/summary.md</p>
+<p class="pageno"></p>
+<aside>[Member 3] This is our headline. With Redis only and no protection, one expiry sent a median of 212 queries to the database, between 207 and 219 across five runs. Single-flight inside each server: exactly 4, one per server, in every run. A Redis lock shared by all servers: exactly 1. The bars are on the same scale, so the 4 and the 1 are barely visible next to 212.</aside>
+</section>
