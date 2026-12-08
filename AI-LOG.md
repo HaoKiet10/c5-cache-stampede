@@ -72,3 +72,26 @@ was wrong, or where we changed or rejected what it proposed.
   app ports not being released between runs. The real cause was our own command,
   `npm run measure | Select-Object -First 9`, which stops the PowerShell pipeline and kills the
   process. No code change; a warning was added to README.md.
+
+### 9. A harness that only worked on one machine: running out of local ports (Changed)
+- **What happened:** the load generator and runner the assistant wrote ran 30 runs with 0 errors on
+  the first laptop (Ryzen 7 260, Node 24.21). On the second member's laptop (Ryzen 7 7730U,
+  Node 22.16) the first three runs matched ours (211 / 4 / 1 DB queries), then the run broke down:
+  the generator's send lag rose from about 16 ms to **1,700–2,600 ms**, single runs showed
+  **142, 178 and 404 request errors**, and after 13 runs `npm run measure` crashed with
+  `connect EADDRINUSE 127.0.0.1:3101` in `src/measure.js` while fetching `/stats`.
+- **How we caught it:** by re-running the study on a second machine before turning it in, as a
+  grader or the red team would. The `lag` and `err` columns showed the numbers were invalid before the
+  crash. `connect EADDRINUSE` on an *outgoing* connection means Windows had no free local port, not
+  that another program held port 3101. The likely cause: every run starts a new load process with up
+  to 1,024 sockets per instance; when it exits, Windows keeps each closed socket's port reserved for
+  a few minutes, so reserved ports piled up across runs. *(We did not count the reserved ports,
+  so this cause is likely but not confirmed; it also does not fully explain why the stall began as
+  early as run 4.)*
+- **What we did:** the load generator now keeps at most 128 sockets per instance; requests that wait
+  for a socket still count that wait in their latency, so a slow server cannot hide it
+  (`src/load.js`). The runner reads each instance's statistics over the existing parent–child
+  process channel instead of opening a new HTTP connection (`src/measure.js`, `src/server.js`), so
+  that step cannot fail for lack of ports. README.md explains the two kinds of `EADDRINUSE`.
+- **Checked:** *(to fill in after the re-run: session folder, and whether the medians stay within
+  the reported ranges)*.
