@@ -1,6 +1,8 @@
 # Slides
 
 - `../slides.pdf`: the deck as presented (13 slides, speaker notes per slide).
+- `SCRIPT.md`: the talk script, slide by slide, with speakers and rough start times.
+  `SCRIPT.vi.md` is the same script in Vietnamese.
 - `project/`: the deck's source. `deck.json` lists the slide order, `deck.css` is the shared style,
   and `project/slides/<id>.html` holds one slide each; its `<aside>` is the speaker note, tagged with
   the member who presents it.

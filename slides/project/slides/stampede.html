@@ -27,5 +27,5 @@
 <p class="chart-legend"><span class="o">Orange:</span> DB queries in flight with no protection (L2-none, run 1). <span class="b">Blue line:</span> with the Redis lock, 1 query, done at 12.22 s.</p>
 <p class="footer">C5 · Cache stampede · from server-stats.json, results/2026-12-03T15-45-49-808Z</p>
 <p class="pageno"></p>
-<aside>[Member 1] Here is a stampede, measured. At 12 seconds the Redis key expires. Every request arriving in that moment misses and runs the same 200 ms query. The orange area is how many queries are in flight: it climbs to 212, all of them at once, within a quarter of a second. Then it drains in steps of 40, because there are only 40 database connections, so the last query finishes at 13.25 s: over a second later. The thin blue line at the bottom is the same moment with a Redis lock: one query, finished at 12.22 s.</aside>
+<aside>[Member 1] Here is a stampede, measured. At 12 seconds the Redis key expires, and every request in the next fifth of a second misses and runs the same 200 millisecond query. The orange area climbs to 212 queries in flight. They drain 40 at a time, because there are only 40 database connections, so the last one finishes at 13.25 seconds. The blue line at the bottom is the same moment with a Redis lock: one query.</aside>
 </section>

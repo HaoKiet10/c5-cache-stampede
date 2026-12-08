@@ -11,5 +11,5 @@
 </ul>
 <p class="footer">C5 · Cache stampede · REPORT.md §6</p>
 <p class="pageno"></p>
-<aside>[Member 2] What would change our result. Everything ran on one laptop. Our slow query is a sleep, so it does not load the database the way a real query would. We measured one key, one load and one query cost. We assumed the servers’ caches are out of phase. We did not crash the lock holder. And the baseline count moves by a few queries per run, so compare a re-run to about 210, not an exact number.</aside>
+<aside>[Member 1] What could change this. Everything ran on one laptop. Our slow query is a sleep, not real database work. We tested one key, one load and one query cost, assumed the caches are out of phase, and never crashed the lock holder. And the baseline moves a few queries per run, so expect about 210, not exactly 212.</aside>
 </section>

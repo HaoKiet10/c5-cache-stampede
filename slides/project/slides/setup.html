@@ -28,5 +28,5 @@
 </div>
 <p class="footer">C5 · Cache stampede · all parameters in src/config.js</p>
 <p class="pageno"></p>
-<aside>[Member 2] Our experiment is a 2 by 3 grid, six configurations. Rows: Redis only, or an in-memory L1 in front of Redis. Columns: what happens on a Redis miss: nothing, single-flight inside each server, or a Redis lock shared by all four servers. L2-none, top left, is the baseline. Every step right or down changes exactly one switch. Everything in the strip at the bottom is identical in every run: load, timing, query cost, pool size, versions. We ran each configuration five times and report the median and the range.</aside>
+<aside>[Member 2] Our experiment is a 2 by 3 grid. Rows: Redis only, or an L1 memory cache in front of it. Columns: what happens on a Redis miss. Top left is the baseline, and every step right or down changes exactly one switch. Everything in the bottom strip is the same in every run. Each configuration ran five times, and we report the median.</aside>
 </section>

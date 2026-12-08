@@ -1,4 +1,4 @@
-Repository: https://github.com/HaoKiet10/c5-cache-stampede · Team: <ID1>, <ID2>, <ID3> · CSC13114 23KTPM1 · topic C5
+Repository: https://github.com/HaoKiet10/c5-cache-stampede · Team: 23127078, 23127116 · CSC13114 23KTPM1 · topic C5
 
 # Two cache layers and a lock: what reaches the database when a hot key expires?
 

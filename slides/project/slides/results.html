@@ -13,5 +13,5 @@
 <p class="results-note">Median of 5 runs, [min–max] where runs differed. Slowest = max latency after the expiry. Stale responses are out of 20,000 requests per run. 0 errors in all 30 runs.</p>
 <p class="footer">C5 · Cache stampede · results/2026-12-03T15-45-49-808Z/summary.md</p>
 <p class="pageno"></p>
-<aside>[Member 3] The full picture. The baseline row, in orange: 212 queries and a 1-second worst case. Single-flight and the lock both cut the slowest request to one query time, about 220 to 250 ms. The best row, in blue: L1 plus single-flight, 1 query, 217 ms, and only 118 Redis commands per run. Its cost is in the last column: about 2,880 stale responses after an update. All numbers are medians of five runs, from summary.md.</aside>
+<aside>[Member 2] All six configurations. The baseline, in orange: 212 queries and a one-second worst case. Single-flight and the lock both cut the slowest request to about one query time, 220 to 250 milliseconds. The best row, in blue, is L1 plus single-flight: 1 query, 217 milliseconds, and 118 Redis commands. Its price is in the last column: stale responses.</aside>
 </section>

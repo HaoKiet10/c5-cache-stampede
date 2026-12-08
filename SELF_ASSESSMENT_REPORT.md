@@ -4,7 +4,7 @@
 > talk. Claimed marks below are suggestions; adjust them honestly. The honesty adjustment penalises a
 > claim more than 10 points above the real mark.
 
-Team: <ID1>, <ID2>, <ID3> · Zip name: `<ID1>-<ID2>-<ID3>_<total>.zip`
+Team: 23127078, 23127116 · Zip name: `23127078-23127116_<total>.zip`
 
 | # | Criterion | Max | Claimed | Evidence |
 |---|---|---:|---:|---|
