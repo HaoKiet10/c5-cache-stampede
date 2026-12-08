@@ -33,7 +33,8 @@ configuration). Everything it measured is written to `results/<session>/`.
 
 - Quicker check (1 run per configuration, about 2.5 minutes): `npm run measure:quick`
 - Only some configurations: `npm run measure -- --runs 5 --configs L2-none,L2-lock`
-- Recompute the table from the raw files of the latest session, without re-running: `npm run summarize`
+- Recompute the table from the raw files of the session named in `results/LATEST` (the one REPORT.md
+  quotes), without re-running: `npm run summarize`. Any other session: `npm run summarize -- <session>`
   (or `npm run summarize -- <session folder name>`)
 
 When you are done: `docker compose down`.
@@ -64,7 +65,7 @@ All fixed parameters are in [`src/config.js`](src/config.js).
 
 ```
 results/
-  LATEST                          name of the newest session
+  LATEST                          session REPORT.md quotes (measure sets it to the newest one)
   measure-console.log             console output of the reported session
   <session>/
     meta.json                     machine, versions, every parameter

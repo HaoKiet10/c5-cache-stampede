@@ -117,6 +117,11 @@ schedule: 20 ms.
 - **Run-to-run variation.** The baseline's DB query count moves by a few queries per run (207–219
   here; 206 in a later single check run from a fresh copy). It depends on exactly how many requests
   arrive before the first reload finishes. Compare re-runs to "about 210", not to the exact range.
+- **The harness changed after this session.** A second laptop ran out of local ports, so the load
+  generator now keeps at most 128 sockets per instance (AI-LOG.md, entry 9). A full re-run with that
+  code (`results/2026-12-08T08-36-43-965Z/`, 30 runs, 0 errors) gave DB query medians inside the
+  ranges above (213 [212–218] / 4 / 1 and 57 [55–59] / 1 / 1). Worst-case latencies moved by up to
+  5 % (`L2-lock` 246 → 234 ms); Windows was also updated between the two sessions.
 - **Timing noise.** Absolute latencies differ by machine, while the DB query counts should not. The
   load generator's lag is reported with every run, so a re-run can be checked against it.
 

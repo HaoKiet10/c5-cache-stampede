@@ -1,0 +1,2071 @@
+{
+  "meta": {
+    "session": "2026-12-08T08-36-43-965Z",
+    "startedAt": "2026-12-08T08:36:44.261Z",
+    "runs": 5,
+    "configs": [
+      "L2-none",
+      "L2-singleflight",
+      "L2-lock",
+      "L1L2-none",
+      "L1L2-singleflight",
+      "L1L2-lock"
+    ],
+    "bench": {
+      "instances": 4,
+      "basePort": 3101,
+      "rate": 1000,
+      "durationMs": 20000,
+      "updateAtMs": 4000,
+      "expireAtMs": 12000,
+      "l1TtlMs": 5000,
+      "l1Stagger": true,
+      "l2TtlMs": 30000,
+      "dbDelayMs": 200,
+      "dbPoolSize": 10,
+      "lockTtlMs": 3000,
+      "lockPollMs": 25,
+      "lockWaitMaxMs": 3000,
+      "requestTimeoutMs": 10000,
+      "redisUrl": "redis://127.0.0.1:56379",
+      "pgUrl": "postgres://bench:bench@127.0.0.1:55432/bench",
+      "cacheKey": "product:1"
+    },
+    "machine": {
+      "platform": "Windows_NT 10.0.26300 x64",
+      "cpu": "AMD Ryzen 7 260 w/ Radeon 780M Graphics",
+      "logicalCpus": 16,
+      "memGB": 23
+    },
+    "versions": {
+      "node": "v24.21.0",
+      "redis": "8.10.3",
+      "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "docker": "29.8.0",
+      "npmRedis": "6.4.0",
+      "npmPg": "8.23.1"
+    }
+  },
+  "table": {
+    "DB queries": {
+      "L2-none": {
+        "median": 213,
+        "min": 212,
+        "max": 218,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 57,
+        "min": 55,
+        "max": 59,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      }
+    },
+    "peak DB demand": {
+      "L2-none": {
+        "median": 213,
+        "min": 211,
+        "max": 217,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 56,
+        "min": 55,
+        "max": 59,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      }
+    },
+    "slow requests (>100 ms)": {
+      "L2-none": {
+        "median": 213,
+        "min": 212,
+        "max": 218,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 128,
+        "min": 122,
+        "max": 135,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 131,
+        "min": 127,
+        "max": 138,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 57,
+        "min": 55,
+        "max": 59,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 34,
+        "min": 31,
+        "max": 38,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 37,
+        "min": 35,
+        "max": 40,
+        "digits": 0
+      }
+    },
+    "L1 hit %": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 99.44,
+        "min": 99.39,
+        "max": 99.48,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 99.42,
+        "min": 99.39,
+        "max": 99.49,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 99.39,
+        "min": 99.37,
+        "max": 99.47,
+        "digits": 1
+      }
+    },
+    "L2 hit %": {
+      "L2-none": {
+        "median": 98.94,
+        "min": 98.91,
+        "max": 98.94,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 98.94,
+        "min": 98.9,
+        "max": 98.97,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 98.91,
+        "min": 98.86,
+        "max": 98.92,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 47.79,
+        "min": 47.12,
+        "max": 51.64,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 50,
+        "min": 47.06,
+        "max": 51.24,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 52.03,
+        "min": 45.28,
+        "max": 55.56,
+        "digits": 1
+      }
+    },
+    "p50 ms (after expiry)": {
+      "L2-none": {
+        "median": 1.3,
+        "min": 1.2,
+        "max": 1.4,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 1.5,
+        "min": 1.3,
+        "max": 1.6,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 1.4,
+        "min": 1.3,
+        "max": 1.4,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 1.2,
+        "min": 1.1,
+        "max": 1.3,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 1.2,
+        "min": 0.9,
+        "max": 1.5,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 1.1,
+        "min": 1,
+        "max": 1.4,
+        "digits": 1
+      }
+    },
+    "p95 ms (after expiry)": {
+      "L2-none": {
+        "median": 3,
+        "min": 2.7,
+        "max": 3.5,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 3.9,
+        "min": 3.2,
+        "max": 4.5,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 3.5,
+        "min": 3,
+        "max": 3.8,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 2,
+        "min": 1.9,
+        "max": 2.8,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 2.2,
+        "min": 1.6,
+        "max": 2.4,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 2,
+        "min": 1.7,
+        "max": 3,
+        "digits": 1
+      }
+    },
+    "p99 ms (after expiry)": {
+      "L2-none": {
+        "median": 716.6,
+        "min": 705.2,
+        "max": 722.7,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 143.1,
+        "min": 138,
+        "max": 146,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 152.9,
+        "min": 147,
+        "max": 156.1,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 3.5,
+        "min": 3.3,
+        "max": 7.3,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 3.9,
+        "min": 2.6,
+        "max": 4.2,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 3.9,
+        "min": 3.2,
+        "max": 6,
+        "digits": 1
+      }
+    },
+    "max ms (after expiry)": {
+      "L2-none": {
+        "median": 1056.1,
+        "min": 1046.7,
+        "max": 1060.9,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 218,
+        "min": 215.9,
+        "max": 223.7,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 234.2,
+        "min": 221.7,
+        "max": 238.7,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 1073.6,
+        "min": 1061.4,
+        "max": 1078,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 223.4,
+        "min": 220.6,
+        "max": 238.6,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 240.8,
+        "min": 225.6,
+        "max": 265.2,
+        "digits": 0
+      }
+    },
+    "p50 ms (whole run)": {
+      "L2-none": {
+        "median": 1.3,
+        "min": 1.2,
+        "max": 1.5,
+        "digits": 2
+      },
+      "L2-singleflight": {
+        "median": 1.5,
+        "min": 1.3,
+        "max": 1.7,
+        "digits": 2
+      },
+      "L2-lock": {
+        "median": 1.4,
+        "min": 1.3,
+        "max": 1.5,
+        "digits": 2
+      },
+      "L1L2-none": {
+        "median": 1.2,
+        "min": 1,
+        "max": 1.5,
+        "digits": 2
+      },
+      "L1L2-singleflight": {
+        "median": 1.2,
+        "min": 1,
+        "max": 1.5,
+        "digits": 2
+      },
+      "L1L2-lock": {
+        "median": 1.1,
+        "min": 1,
+        "max": 1.5,
+        "digits": 2
+      }
+    },
+    "Redis commands": {
+      "L2-none": {
+        "median": 20215,
+        "min": 20214,
+        "max": 20220,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 20006,
+        "min": 20006,
+        "max": 20006,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 21150,
+        "min": 21064,
+        "max": 21199,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 173,
+        "min": 161,
+        "max": 183,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 119,
+        "min": 105,
+        "max": 124,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 435,
+        "min": 404,
+        "max": 464,
+        "digits": 0
+      }
+    },
+    "stale responses": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 2886,
+        "min": 2878,
+        "max": 2898,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 2873,
+        "min": 2870,
+        "max": 2895,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 2884,
+        "min": 2880,
+        "max": 2889,
+        "digits": 0
+      }
+    },
+    "stale window ms": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 4766,
+        "min": 4744,
+        "max": 4774,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 4749,
+        "min": 4741,
+        "max": 4770,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 4763,
+        "min": 4754,
+        "max": 4765,
+        "digits": 0
+      }
+    },
+    "errors": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      }
+    },
+    "lock timeouts": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      }
+    },
+    "max send lag ms": {
+      "L2-none": {
+        "median": 19,
+        "min": 16,
+        "max": 24,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 20,
+        "min": 17,
+        "max": 24,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 17,
+        "min": 16,
+        "max": 22,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 19,
+        "min": 18,
+        "max": 22,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 18,
+        "min": 15,
+        "max": 20,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 22,
+        "min": 20,
+        "max": 26,
+        "digits": 0
+      }
+    }
+  },
+  "perRun": {
+    "L2-none": {
+      "config": {
+        "id": "L2-none",
+        "l1": false,
+        "protect": "none"
+      },
+      "n": 5,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19788,
+            "db": 212,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.94,
+          "dbQueries": 212,
+          "dbQueriesPerInstance": [
+            53,
+            53,
+            53,
+            53
+          ],
+          "peakDbRunning": 40,
+          "peakDbDemand": 212,
+          "firstDbAtMs": 11978,
+          "lastDbEndMs": 13240,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.5,
+            "p95": 3,
+            "p99": 223.5,
+            "max": 1056.1
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.4,
+            "p95": 3.4,
+            "p99": 716,
+            "max": 1056.1
+          },
+          "slowRequests": 212,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20214,
+          "maxSendLagMs": 24
+        },
+        {
+          "run": "run2",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19784,
+            "db": 216,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.92,
+          "dbQueries": 216,
+          "dbQueriesPerInstance": [
+            54,
+            54,
+            54,
+            54
+          ],
+          "peakDbRunning": 40,
+          "peakDbDemand": 216,
+          "firstDbAtMs": 12005,
+          "lastDbEndMs": 13272,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.4,
+            "p95": 2.7,
+            "p99": 224.7,
+            "max": 1056
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.4,
+            "p95": 2.7,
+            "p99": 716.6,
+            "max": 1056
+          },
+          "slowRequests": 216,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20218,
+          "maxSendLagMs": 16
+        },
+        {
+          "run": "run3",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19787,
+            "db": 213,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.94,
+          "dbQueries": 213,
+          "dbQueriesPerInstance": [
+            54,
+            53,
+            53,
+            53
+          ],
+          "peakDbRunning": 40,
+          "peakDbDemand": 213,
+          "firstDbAtMs": 12002,
+          "lastDbEndMs": 13271,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.2,
+            "p95": 3.3,
+            "p99": 228.3,
+            "max": 1060.9
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.2,
+            "p95": 3.5,
+            "p99": 722.7,
+            "max": 1060.9
+          },
+          "slowRequests": 213,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20215,
+          "maxSendLagMs": 19
+        },
+        {
+          "run": "run4",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19787,
+            "db": 213,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.94,
+          "dbQueries": 213,
+          "dbQueriesPerInstance": [
+            53,
+            54,
+            53,
+            53
+          ],
+          "peakDbRunning": 40,
+          "peakDbDemand": 211,
+          "firstDbAtMs": 12002,
+          "lastDbEndMs": 13259,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.3,
+            "p95": 2.9,
+            "p99": 216,
+            "max": 1046.7
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.3,
+            "p95": 2.7,
+            "p99": 705.2,
+            "max": 1046.7
+          },
+          "slowRequests": 213,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20215,
+          "maxSendLagMs": 20
+        },
+        {
+          "run": "run5",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19782,
+            "db": 218,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.91,
+          "dbQueries": 218,
+          "dbQueriesPerInstance": [
+            54,
+            55,
+            55,
+            54
+          ],
+          "peakDbRunning": 40,
+          "peakDbDemand": 217,
+          "firstDbAtMs": 12011,
+          "lastDbEndMs": 13282,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.3,
+            "p95": 2.8,
+            "p99": 228.6,
+            "max": 1059.2
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.3,
+            "p95": 3,
+            "p99": 720.5,
+            "max": 1059.2
+          },
+          "slowRequests": 218,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20220,
+          "maxSendLagMs": 19
+        }
+      ]
+    },
+    "L2-singleflight": {
+      "config": {
+        "id": "L2-singleflight",
+        "l1": false,
+        "protect": "singleflight"
+      },
+      "n": 5,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19793,
+            "db": 4,
+            "sf": 203,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.97,
+          "dbQueries": 4,
+          "dbQueriesPerInstance": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "peakDbRunning": 4,
+          "peakDbDemand": 4,
+          "firstDbAtMs": 12001,
+          "lastDbEndMs": 12228,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.5,
+            "p95": 3.3,
+            "p99": 27,
+            "max": 218.3
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.5,
+            "p95": 3.4,
+            "p99": 138,
+            "max": 217.2
+          },
+          "slowRequests": 124,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20006,
+          "maxSendLagMs": 17
+        },
+        {
+          "run": "run2",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19785,
+            "db": 4,
+            "sf": 211,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.92,
+          "dbQueries": 4,
+          "dbQueriesPerInstance": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "peakDbRunning": 4,
+          "peakDbDemand": 4,
+          "firstDbAtMs": 12002,
+          "lastDbEndMs": 12236,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.7,
+            "p95": 3.8,
+            "p99": 40.2,
+            "max": 223.7
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.6,
+            "p95": 4,
+            "p99": 143.1,
+            "max": 223.7
+          },
+          "slowRequests": 128,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20006,
+          "maxSendLagMs": 24
+        },
+        {
+          "run": "run3",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19787,
+            "db": 4,
+            "sf": 209,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.94,
+          "dbQueries": 4,
+          "dbQueriesPerInstance": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "peakDbRunning": 4,
+          "peakDbDemand": 4,
+          "firstDbAtMs": 12003,
+          "lastDbEndMs": 12228,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.3,
+            "p95": 3.7,
+            "p99": 34.9,
+            "max": 218
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.3,
+            "p95": 4.5,
+            "p99": 141.1,
+            "max": 218
+          },
+          "slowRequests": 122,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20006,
+          "maxSendLagMs": 22
+        },
+        {
+          "run": "run4",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19780,
+            "db": 4,
+            "sf": 216,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.9,
+          "dbQueries": 4,
+          "dbQueriesPerInstance": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "peakDbRunning": 4,
+          "peakDbDemand": 4,
+          "firstDbAtMs": 11997,
+          "lastDbEndMs": 12222,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.6,
+            "p95": 3.5,
+            "p99": 36.9,
+            "max": 230.9
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.6,
+            "p95": 3.9,
+            "p99": 146,
+            "max": 215.9
+          },
+          "slowRequests": 135,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20006,
+          "maxSendLagMs": 20
+        },
+        {
+          "run": "run5",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19795,
+            "db": 4,
+            "sf": 201,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.97,
+          "dbQueries": 4,
+          "dbQueriesPerInstance": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "peakDbRunning": 4,
+          "peakDbDemand": 4,
+          "firstDbAtMs": 12002,
+          "lastDbEndMs": 12236,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.3,
+            "p95": 2.8,
+            "p99": 29.6,
+            "max": 222
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.3,
+            "p95": 3.2,
+            "p99": 143.8,
+            "max": 222
+          },
+          "slowRequests": 129,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20006,
+          "maxSendLagMs": 19
+        }
+      ]
+    },
+    "L2-lock": {
+      "config": {
+        "id": "L2-lock",
+        "l1": false,
+        "protect": "lock"
+      },
+      "n": 5,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19785,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 214
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.92,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12003,
+          "lastDbEndMs": 12220,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.3,
+            "p95": 2.7,
+            "p99": 31.3,
+            "max": 230
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.3,
+            "p95": 3,
+            "p99": 147,
+            "max": 221.7
+          },
+          "slowRequests": 127,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 21064,
+          "maxSendLagMs": 16
+        },
+        {
+          "run": "run2",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19773,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 226
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.86,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12012,
+          "lastDbEndMs": 12231,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.4,
+            "p95": 3,
+            "p99": 43.7,
+            "max": 238.7
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.4,
+            "p95": 3.5,
+            "p99": 156.1,
+            "max": 238.7
+          },
+          "slowRequests": 137,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 21199,
+          "maxSendLagMs": 16
+        },
+        {
+          "run": "run3",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19779,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 220
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.89,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12005,
+          "lastDbEndMs": 12222,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.5,
+            "p95": 3.8,
+            "p99": 35.7,
+            "max": 246.9
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.4,
+            "p95": 3.8,
+            "p99": 152.9,
+            "max": 234.2
+          },
+          "slowRequests": 131,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 21171,
+          "maxSendLagMs": 19
+        },
+        {
+          "run": "run4",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19782,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 217
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.91,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12007,
+          "lastDbEndMs": 12224,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.4,
+            "p95": 3.3,
+            "p99": 43.4,
+            "max": 242.3
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.4,
+            "p95": 3.7,
+            "p99": 153.1,
+            "max": 235.1
+          },
+          "slowRequests": 138,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 21097,
+          "maxSendLagMs": 22
+        },
+        {
+          "run": "run5",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19784,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 215
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.92,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12004,
+          "lastDbEndMs": 12222,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.5,
+            "p95": 3.1,
+            "p99": 36.5,
+            "max": 232
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.4,
+            "p95": 3.5,
+            "p99": 147.8,
+            "max": 227.1
+          },
+          "slowRequests": 131,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 21150,
+          "maxSendLagMs": 17
+        }
+      ]
+    },
+    "L1L2-none": {
+      "config": {
+        "id": "L1L2-none",
+        "l1": true,
+        "protect": "none"
+      },
+      "n": 5,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19896,
+            "l2": 49,
+            "db": 55,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.48,
+          "l2HitPct": 47.12,
+          "dbQueries": 55,
+          "dbQueriesPerInstance": [
+            0,
+            55,
+            0,
+            0
+          ],
+          "peakDbRunning": 10,
+          "peakDbDemand": 55,
+          "firstDbAtMs": 12543,
+          "lastDbEndMs": 13808,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1,
+            "p95": 1.8,
+            "p99": 3,
+            "max": 1061.4
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.1,
+            "p95": 1.9,
+            "p99": 3.5,
+            "max": 1061.4
+          },
+          "slowRequests": 55,
+          "staleResponses": 2884,
+          "staleWindowMs": 4761,
+          "redisCommands": 161,
+          "maxSendLagMs": 18
+        },
+        {
+          "run": "run2",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19878,
+            "l2": 63,
+            "db": 59,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.39,
+          "l2HitPct": 51.64,
+          "dbQueries": 59,
+          "dbQueriesPerInstance": [
+            0,
+            59,
+            0,
+            0
+          ],
+          "peakDbRunning": 10,
+          "peakDbDemand": 59,
+          "firstDbAtMs": 12572,
+          "lastDbEndMs": 13858,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.5,
+            "p95": 3.4,
+            "p99": 7.4,
+            "max": 1078
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.3,
+            "p95": 2.8,
+            "p99": 7.3,
+            "max": 1078
+          },
+          "slowRequests": 59,
+          "staleResponses": 2898,
+          "staleWindowMs": 4774,
+          "redisCommands": 183,
+          "maxSendLagMs": 22
+        },
+        {
+          "run": "run3",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19885,
+            "l2": 59,
+            "db": 56,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.42,
+          "l2HitPct": 51.3,
+          "dbQueries": 56,
+          "dbQueriesPerInstance": [
+            0,
+            56,
+            0,
+            0
+          ],
+          "peakDbRunning": 10,
+          "peakDbDemand": 56,
+          "firstDbAtMs": 12551,
+          "lastDbEndMs": 13831,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.2,
+            "p95": 2,
+            "p99": 3.4,
+            "max": 1077
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.2,
+            "p95": 2,
+            "p99": 3.3,
+            "max": 1077
+          },
+          "slowRequests": 56,
+          "staleResponses": 2895,
+          "staleWindowMs": 4766,
+          "redisCommands": 173,
+          "maxSendLagMs": 21
+        },
+        {
+          "run": "run4",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19887,
+            "l2": 54,
+            "db": 59,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.44,
+          "l2HitPct": 47.79,
+          "dbQueries": 59,
+          "dbQueriesPerInstance": [
+            0,
+            59,
+            0,
+            0
+          ],
+          "peakDbRunning": 10,
+          "peakDbDemand": 59,
+          "firstDbAtMs": 12541,
+          "lastDbEndMs": 13810,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.1,
+            "p95": 1.9,
+            "p99": 3.1,
+            "max": 1073.6
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.1,
+            "p95": 2,
+            "p99": 3.5,
+            "max": 1073.6
+          },
+          "slowRequests": 59,
+          "staleResponses": 2878,
+          "staleWindowMs": 4744,
+          "redisCommands": 174,
+          "maxSendLagMs": 19
+        },
+        {
+          "run": "run5",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19892,
+            "l2": 51,
+            "db": 57,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.46,
+          "l2HitPct": 47.22,
+          "dbQueries": 57,
+          "dbQueriesPerInstance": [
+            0,
+            57,
+            0,
+            0
+          ],
+          "peakDbRunning": 10,
+          "peakDbDemand": 55,
+          "firstDbAtMs": 12542,
+          "lastDbEndMs": 13813,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.3,
+            "p95": 2.2,
+            "p99": 4,
+            "max": 1072
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.2,
+            "p95": 2.1,
+            "p99": 4.3,
+            "max": 1072
+          },
+          "slowRequests": 57,
+          "staleResponses": 2886,
+          "staleWindowMs": 4766,
+          "redisCommands": 167,
+          "maxSendLagMs": 19
+        }
+      ]
+    },
+    "L1L2-singleflight": {
+      "config": {
+        "id": "L1L2-singleflight",
+        "l1": true,
+        "protect": "singleflight"
+      },
+      "n": 5,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19882,
+            "l2": 56,
+            "db": 1,
+            "sf": 61,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.41,
+          "l2HitPct": 47.46,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12556,
+          "lastDbEndMs": 12788,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.2,
+            "p95": 2.6,
+            "p99": 5,
+            "max": 238.6
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.2,
+            "p95": 2.3,
+            "p99": 4.2,
+            "max": 238.6
+          },
+          "slowRequests": 38,
+          "staleResponses": 2873,
+          "staleWindowMs": 4741,
+          "redisCommands": 121,
+          "maxSendLagMs": 15
+        },
+        {
+          "run": "run2",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19879,
+            "l2": 62,
+            "db": 1,
+            "sf": 58,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.39,
+          "l2HitPct": 51.24,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12559,
+          "lastDbEndMs": 12777,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.5,
+            "p95": 2.9,
+            "p99": 6,
+            "max": 223.4
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.5,
+            "p95": 2.2,
+            "p99": 3.9,
+            "max": 223.4
+          },
+          "slowRequests": 35,
+          "staleResponses": 2872,
+          "staleWindowMs": 4741,
+          "redisCommands": 124,
+          "maxSendLagMs": 17
+        },
+        {
+          "run": "run3",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19889,
+            "l2": 56,
+            "db": 1,
+            "sf": 54,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.44,
+          "l2HitPct": 50.45,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12554,
+          "lastDbEndMs": 12769,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1,
+            "p95": 2,
+            "p99": 4.8,
+            "max": 220.6
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1,
+            "p95": 1.6,
+            "p99": 2.6,
+            "max": 220.6
+          },
+          "slowRequests": 31,
+          "staleResponses": 2886,
+          "staleWindowMs": 4759,
+          "redisCommands": 114,
+          "maxSendLagMs": 19
+        },
+        {
+          "run": "run4",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19898,
+            "l2": 48,
+            "db": 1,
+            "sf": 53,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.49,
+          "l2HitPct": 47.06,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12537,
+          "lastDbEndMs": 12752,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1,
+            "p95": 1.7,
+            "p99": 2.8,
+            "max": 221.2
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 0.9,
+            "p95": 1.6,
+            "p99": 3.2,
+            "max": 221.2
+          },
+          "slowRequests": 33,
+          "staleResponses": 2870,
+          "staleWindowMs": 4749,
+          "redisCommands": 105,
+          "maxSendLagMs": 18
+        },
+        {
+          "run": "run5",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19884,
+            "l2": 58,
+            "db": 1,
+            "sf": 57,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.42,
+          "l2HitPct": 50,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12562,
+          "lastDbEndMs": 12787,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.3,
+            "p95": 2.3,
+            "p99": 3.9,
+            "max": 230.3
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.3,
+            "p95": 2.4,
+            "p99": 4.2,
+            "max": 230.3
+          },
+          "slowRequests": 34,
+          "staleResponses": 2895,
+          "staleWindowMs": 4770,
+          "redisCommands": 119,
+          "maxSendLagMs": 20
+        }
+      ]
+    },
+    "L1L2-lock": {
+      "config": {
+        "id": "L1L2-lock",
+        "l1": true,
+        "protect": "lock"
+      },
+      "n": 5,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19874,
+            "l2": 70,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 55
+          },
+          "l1HitPct": 99.37,
+          "l2HitPct": 55.56,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12556,
+          "lastDbEndMs": 12779,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.3,
+            "p95": 2.4,
+            "p99": 4.5,
+            "max": 241
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.4,
+            "p95": 2.3,
+            "p99": 4.6,
+            "max": 241
+          },
+          "slowRequests": 36,
+          "staleResponses": 2884,
+          "staleWindowMs": 4763,
+          "redisCommands": 435,
+          "maxSendLagMs": 24
+        },
+        {
+          "run": "run2",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19877,
+            "l2": 64,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 58
+          },
+          "l1HitPct": 99.39,
+          "l2HitPct": 52.03,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12559,
+          "lastDbEndMs": 12785,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.5,
+            "p95": 2.7,
+            "p99": 5.9,
+            "max": 265.2
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.4,
+            "p95": 3,
+            "p99": 6,
+            "max": 265.2
+          },
+          "slowRequests": 40,
+          "staleResponses": 2884,
+          "staleWindowMs": 4764,
+          "redisCommands": 464,
+          "maxSendLagMs": 26
+        },
+        {
+          "run": "run3",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19886,
+            "l2": 58,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 55
+          },
+          "l1HitPct": 99.43,
+          "l2HitPct": 50.88,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12564,
+          "lastDbEndMs": 12780,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1,
+            "p95": 1.8,
+            "p99": 3.3,
+            "max": 225.6
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1,
+            "p95": 1.7,
+            "p99": 3.4,
+            "max": 225.6
+          },
+          "slowRequests": 37,
+          "staleResponses": 2889,
+          "staleWindowMs": 4761,
+          "redisCommands": 404,
+          "maxSendLagMs": 22
+        },
+        {
+          "run": "run4",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19877,
+            "l2": 65,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 57
+          },
+          "l1HitPct": 99.39,
+          "l2HitPct": 52.85,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12555,
+          "lastDbEndMs": 12769,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1,
+            "p95": 1.8,
+            "p99": 2.9,
+            "max": 239.1
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.1,
+            "p95": 1.9,
+            "p99": 3.2,
+            "max": 239.1
+          },
+          "slowRequests": 37,
+          "staleResponses": 2888,
+          "staleWindowMs": 4765,
+          "redisCommands": 445,
+          "maxSendLagMs": 21
+        },
+        {
+          "run": "run5",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19894,
+            "l2": 48,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 57
+          },
+          "l1HitPct": 99.47,
+          "l2HitPct": 45.28,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12547,
+          "lastDbEndMs": 12766,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.1,
+            "p95": 1.9,
+            "p99": 3.5,
+            "max": 240.8
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.1,
+            "p95": 2,
+            "p99": 3.9,
+            "max": 240.8
+          },
+          "slowRequests": 35,
+          "staleResponses": 2880,
+          "staleWindowMs": 4754,
+          "redisCommands": 405,
+          "maxSendLagMs": 20
+        }
+      ]
+    }
+  }
+}

@@ -93,5 +93,10 @@ was wrong, or where we changed or rejected what it proposed.
   (`src/load.js`). The runner reads each instance's statistics over the existing parent–child
   process channel instead of opening a new HTTP connection (`src/measure.js`, `src/server.js`), so
   that step cannot fail for lack of ports. README.md explains the two kinds of `EADDRINUSE`.
-- **Checked:** *(to fill in after the re-run: session folder, and whether the medians stay within
-  the reported ranges)*.
+- **Checked:** a full re-run with the fixed harness on the first laptop
+  (`results/2026-12-08T08-36-43-965Z/`, 30 runs) had 0 errors and a send lag of at most 26 ms. The
+  DB query counts reproduce: 213 [212–218] / 4 / 1 without L1 and 57 [55–59] / 1 / 1 with L1,
+  against 212 [207–219] / 4 / 1 and 55 [54–58] / 1 / 1 reported. Latencies moved by a few percent,
+  and some fall just outside the reported ranges (for example `L1L2-none` max 1074 ms against
+  1035–1057 ms). Windows was also updated between the two sessions (build 26200 → 26300), so that
+  shift cannot be put down to the fix alone. The second laptop has not been re-run yet.

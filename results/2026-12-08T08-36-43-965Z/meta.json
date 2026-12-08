@@ -1,0 +1,47 @@
+{
+  "session": "2026-12-08T08-36-43-965Z",
+  "startedAt": "2026-12-08T08:36:44.261Z",
+  "runs": 5,
+  "configs": [
+    "L2-none",
+    "L2-singleflight",
+    "L2-lock",
+    "L1L2-none",
+    "L1L2-singleflight",
+    "L1L2-lock"
+  ],
+  "bench": {
+    "instances": 4,
+    "basePort": 3101,
+    "rate": 1000,
+    "durationMs": 20000,
+    "updateAtMs": 4000,
+    "expireAtMs": 12000,
+    "l1TtlMs": 5000,
+    "l1Stagger": true,
+    "l2TtlMs": 30000,
+    "dbDelayMs": 200,
+    "dbPoolSize": 10,
+    "lockTtlMs": 3000,
+    "lockPollMs": 25,
+    "lockWaitMaxMs": 3000,
+    "requestTimeoutMs": 10000,
+    "redisUrl": "redis://127.0.0.1:56379",
+    "pgUrl": "postgres://bench:bench@127.0.0.1:55432/bench",
+    "cacheKey": "product:1"
+  },
+  "machine": {
+    "platform": "Windows_NT 10.0.26300 x64",
+    "cpu": "AMD Ryzen 7 260 w/ Radeon 780M Graphics",
+    "logicalCpus": 16,
+    "memGB": 23
+  },
+  "versions": {
+    "node": "v24.21.0",
+    "redis": "8.10.3",
+    "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+    "docker": "29.8.0",
+    "npmRedis": "6.4.0",
+    "npmPg": "8.23.1"
+  }
+}
