@@ -1,0 +1,17 @@
+<section id="results">
+<p class="eyebrow">ALL SIX CONFIGURATIONS</p>
+<h2>Fewer queries, and the worst wait drops from 1 s to 0.2 s</h2>
+<table class="results">
+<tr class="head"><th style="width:30%">configuration</th><th style="width:18%;text-align:right">DB queries</th><th style="width:18%;text-align:right">slowest (ms)</th><th style="width:17%;text-align:right">Redis cmds</th><th style="width:17%;text-align:right">stale resp.</th></tr>
+<tr class="base"><td>L2-none (baseline)</td><td class="bad" style="text-align:right">212 [207–219]</td><td class="bad" style="text-align:right">1050</td><td style="text-align:right">20,214</td><td style="text-align:right">0</td></tr>
+<tr><td>L2-singleflight</td><td style="text-align:right">4</td><td style="text-align:right">218</td><td style="text-align:right">20,006</td><td style="text-align:right">0</td></tr>
+<tr><td>L2-lock</td><td style="text-align:right">1</td><td style="text-align:right">246</td><td style="text-align:right">21,196</td><td style="text-align:right">0</td></tr>
+<tr><td>L1L2-none</td><td style="text-align:right">55 [54–58]</td><td class="bad" style="text-align:right">1048</td><td style="text-align:right">174</td><td style="text-align:right">2,876</td></tr>
+<tr class="best"><td>L1L2-singleflight (best)</td><td class="good" style="text-align:right">1</td><td class="good" style="text-align:right">217</td><td class="good" style="text-align:right">118</td><td style="text-align:right">2,882</td></tr>
+<tr><td>L1L2-lock</td><td style="text-align:right">1</td><td style="text-align:right">237</td><td style="text-align:right">390</td><td style="text-align:right">2,882</td></tr>
+</table>
+<p class="results-note">Median of 5 runs, [min–max] where runs differed. Slowest = max latency after the expiry. Stale responses are out of 20,000 requests per run. 0 errors in all 30 runs.</p>
+<p class="footer">C5 · Cache stampede · results/2026-12-03T15-45-49-808Z/summary.md</p>
+<p class="pageno"></p>
+<aside>[Member 3] The full picture. The baseline row, in orange: 212 queries and a 1-second worst case. Single-flight and the lock both cut the slowest request to one query time, about 220 to 250 ms. The best row, in blue: L1 plus single-flight, 1 query, 217 ms, and only 118 Redis commands per run. Its cost is in the last column: about 2,880 stale responses after an update. All numbers are medians of five runs, from summary.md.</aside>
+</section>

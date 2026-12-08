@@ -1,0 +1,12 @@
+<section id="costs" class="alt">
+<p class="eyebrow">WHAT EACH FIX COSTS</p>
+<h2>Nothing is free, except single-flight</h2>
+<div class="cards">
+<div class="card rise" style="--i:0"><p class="figure">+28 ms</p><h3>Redis lock</h3><p class="text">Slowest request 218 → 246 ms against single-flight, and Redis commands 20,006 → 21,196, because waiters poll every 25 ms.</p></div>
+<div class="card rise" style="--i:1"><p class="figure">14% stale</p><h3>L1 layer</h3><p class="text">2,882 of 20,000 responses still showed the old version after an update, for up to 4.76 s (L1 TTL is 5 s).</p></div>
+<div class="card rise" style="--i:2"><p class="figure">1048 ms</p><h3>L1 alone</h3><p class="text">55 queries instead of 212, but the one server that missed still stampeded: its slowest request waited as long as with no L1.</p></div>
+</div>
+<p class="footer">C5 · Cache stampede · medians of 5 runs, summary.md</p>
+<p class="pageno"></p>
+<aside>[Member 3] Every fix has a price. The lock adds about 28 ms to the slowest request compared with single-flight, plus about 1,200 extra Redis commands per expiry, because waiting requests poll Redis. L1 serves stale data: 14 percent of responses showed the old version for almost 5 seconds after an update. And L1 alone does not cap the stampede: the server that missed still made a request wait over a second.</aside>
+</section>

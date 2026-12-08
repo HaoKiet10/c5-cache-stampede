@@ -1,0 +1,20 @@
+<section id="measure" class="dark">
+<p class="eyebrow">ONE COMMAND RE-RUNS IT</p>
+<h2>From a fresh clone to the numbers</h2>
+<div class="term">
+<p class="cmd">$ docker compose up -d --wait</p>
+<p class="cmd">$ npm ci</p>
+<p class="cmd">$ npm run measure</p>
+<div class="gap"></div>
+<p class="log">L2-none&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run1&#160;&#160;db=&#160;212&#160;&#160;peakDb=212&#160;&#160;max=&#160;1039.4&#160;ms&#160;&#160;err=0</p>
+<p class="log">L2-singleflight&#160;&#160;&#160;&#160;run1&#160;&#160;db=&#160;&#160;&#160;4&#160;&#160;peakDb=&#160;&#160;4&#160;&#160;max=&#160;&#160;215.6&#160;ms&#160;&#160;err=0</p>
+<p class="log">L2-lock&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run1&#160;&#160;db=&#160;&#160;&#160;1&#160;&#160;peakDb=&#160;&#160;1&#160;&#160;max=&#160;&#160;236.8&#160;ms&#160;&#160;err=0</p>
+<p class="log">L1L2-none&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run1&#160;&#160;db=&#160;&#160;54&#160;&#160;peakDb=&#160;54&#160;&#160;max=&#160;1035.1&#160;ms&#160;&#160;err=0</p>
+<p class="log">L1L2-singleflight&#160;&#160;run1&#160;&#160;db=&#160;&#160;&#160;1&#160;&#160;peakDb=&#160;&#160;1&#160;&#160;max=&#160;&#160;215.2&#160;ms&#160;&#160;err=0</p>
+<p class="log">L1L2-lock&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run1&#160;&#160;db=&#160;&#160;&#160;1&#160;&#160;peakDb=&#160;&#160;1&#160;&#160;max=&#160;&#160;236.7&#160;ms&#160;&#160;err=0</p>
+</div>
+<p class="small">30 runs, about 12 minutes. Every request and every DB query is saved under results/. npm run summarize recomputes the tables from those files.</p>
+<p class="footer">C5 · Cache stampede · excerpt of results/measure-console.log (columns shortened)</p>
+<p class="pageno"></p>
+<aside>[Member 2] Anyone can re-run this: three commands from a fresh clone. Here is the first repetition from our log. [In the recording: switch to the terminal and show npm run measure running for a few seconds, then the summary table.] Each line is one 20-second run. db is the number of database queries. You can already see it: 212 without protection, 4 with single-flight, 1 with the lock. Zero errors in all 30 runs.</aside>
+</section>

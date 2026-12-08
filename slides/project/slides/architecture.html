@@ -1,0 +1,41 @@
+<section id="architecture" class="diagram">
+<p class="eyebrow">THE ARCHITECTURE</p>
+<h2>How one request flows</h2>
+<!-- host 1664x600
+  gen    0,185,280,230   R (280,300)
+  fan-out spine x=330, y 63..537 ; junction (330,300)
+  srv1 380,0,520,126    L (380,63)  R (900,63)
+  srv2 380,158,520,126  L (380,221) R (900,221)
+  srv3 380,316,520,126  L (380,379) R (900,379)
+  srv4 380,474,520,126  L (380,537) R (900,537)
+  join spine x=960, y 63..537 ; outs at (960,135) and (960,450)
+  redis 1140,0,524,270  L (1140,135)
+  pg    1140,300,524,300 L (1140,450) -->
+<div class="arch">
+<div class="node" style="left:0px; top:185px; width:280px; height:230px"><h3>Load generator</h3><p class="t">1000 req/s, round-robin</p></div>
+<div class="node srv" style="left:380px; top:0px; width:520px; height:126px"><div class="srv-name"><h3>Server 1</h3><p class="t">port 3101</p></div><div class="mem"><p class="mem-label">① L1 memory</p><p class="mem-key">product:1 · 5 s</p></div></div>
+<div class="node srv" style="left:380px; top:158px; width:520px; height:126px"><div class="srv-name"><h3>Server 2</h3><p class="t">port 3102</p></div><div class="mem"><p class="mem-label">① L1 memory</p><p class="mem-key">product:1 · 5 s</p></div></div>
+<div class="node srv" style="left:380px; top:316px; width:520px; height:126px"><div class="srv-name"><h3>Server 3</h3><p class="t">port 3103</p></div><div class="mem"><p class="mem-label">① L1 memory</p><p class="mem-key">product:1 · 5 s</p></div></div>
+<div class="node srv" style="left:380px; top:474px; width:520px; height:126px"><div class="srv-name"><h3>Server 4</h3><p class="t">port 3104</p></div><div class="mem"><p class="mem-label">① L1 memory</p><p class="mem-key">product:1 · 5 s</p></div></div>
+<div class="node cache" style="left:1140px; top:0px; width:524px; height:270px"><h3>Redis 8.10 · L2</h3><p class="t">Shared by all 4 servers</p><p class="t">product:1, TTL ends at 12 s</p><p class="t">lock:product:1 (SET NX PX)</p></div>
+<div class="node db" style="left:1140px; top:300px; width:524px; height:300px"><h3>PostgreSQL 18.7</h3><p class="t">200 ms query, pool 40</p><p class="t">No direct link to Redis: the server writes the result back (cache-aside)</p></div>
+<x-connector x1="280" y1="300" x2="330" y2="300" head="none" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="330" y1="63" x2="330" y2="537" head="none" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="330" y1="63" x2="380" y2="63" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="330" y1="221" x2="380" y2="221" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="330" y1="379" x2="380" y2="379" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="330" y1="537" x2="380" y2="537" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="900" y1="63" x2="960" y2="63" head="none" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="900" y1="221" x2="960" y2="221" head="none" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="900" y1="379" x2="960" y2="379" head="none" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="900" y1="537" x2="960" y2="537" head="none" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="960" y1="63" x2="960" y2="537" head="none" style="color:#6B7280; border-width:4px"></x-connector>
+<x-connector x1="960" y1="135" x2="1140" y2="135" head="both" style="color:#2257B5; border-width:4px"></x-connector>
+<x-connector x1="960" y1="450" x2="1140" y2="450" head="both" style="color:#E8692E; border-width:4px"></x-connector>
+<p class="edge-label" style="left:972px; top:94px; width:160px">② GET, lock</p>
+<p class="edge-label miss" style="left:972px; top:409px; width:160px">③ miss only</p>
+</div>
+<p class="footer">C5 · Cache stampede · src/server.js, docker-compose.yml</p>
+<p class="pageno"></p>
+<aside>[Member 2] This is how one request travels. The load generator sends 1000 requests a second, round-robin to four Node servers. Step one: each server has its own L1 memory, holding its own copy of the product for 5 seconds. Four servers means four separate copies, which expire at different moments. Step two, in blue: on an L1 miss the server asks Redis, which all four share; in the lock configuration this is also where it takes the lock. Step three, in orange: only when Redis misses too does the server query PostgreSQL, and then it writes the result back into Redis itself. Redis and PostgreSQL never talk to each other. The stampede happens on that orange arrow: when the Redis key expires at 12 seconds, every server that misses takes it at once.</aside>
+</section>

@@ -1,0 +1,32 @@
+<section id="setup">
+<p class="eyebrow">THE SETUP</p>
+<h2>Six configurations, everything else held fixed</h2>
+<div class="cfg-grid">
+<div class="cfg-corner"><p>on a Redis miss →</p><p>cache layers ↓</p></div>
+<div class="cfg-col"><p class="cfg-h">none</p><p class="cfg-d">every miss queries the DB</p></div>
+<div class="cfg-col"><p class="cfg-h">single-flight</p><p class="cfg-d">1 load per server, the rest of that server waits</p></div>
+<div class="cfg-col"><p class="cfg-h">Redis lock</p><p class="cfg-d">SET NX: 1 load across all 4 servers</p></div>
+<div class="cfg-row off"><p class="cfg-h">L1 off</p><p class="cfg-d">Redis only</p></div>
+<div class="cfg base"><p class="cfg-n">L2-none</p><p class="cfg-name">Redis with no protection</p><p class="cfg-tag">baseline</p></div>
+<div class="cfg off"><p class="cfg-n">L2-singleflight</p><p class="cfg-name">Redis + single-flight</p></div>
+<div class="cfg off"><p class="cfg-n">L2-lock</p><p class="cfg-name">Redis + one shared lock</p></div>
+<div class="cfg-row on"><p class="cfg-h">L1 on</p><p class="cfg-d">memory + Redis</p></div>
+<div class="cfg on"><p class="cfg-n">L1L2-none</p><p class="cfg-name">L1 + Redis, no protection</p></div>
+<div class="cfg on"><p class="cfg-n">L1L2-singleflight</p><p class="cfg-name">L1 + Redis + single-flight</p></div>
+<div class="cfg on"><p class="cfg-n">L1L2-lock</p><p class="cfg-name">L1 + Redis + one shared lock</p></div>
+</div>
+<div class="fixed-strip">
+<p class="fixed-h">Held fixed</p>
+<ul class="fixed-items">
+<li>1000 req/s for 20 s, open loop</li>
+<li>Update at 4 s, expiry at 12 s</li>
+<li>Query 200 ms, pool 10 per server</li>
+<li>L1 TTL 5 s, servers out of phase</li>
+<li>Redis 8.10.3, PostgreSQL 18.7, Node 24.21</li>
+<li>5 runs per configuration, order rotated</li>
+</ul>
+</div>
+<p class="footer">C5 · Cache stampede · all parameters in src/config.js</p>
+<p class="pageno"></p>
+<aside>[Member 2] Our experiment is a 2 by 3 grid, six configurations. Rows: Redis only, or an in-memory L1 in front of Redis. Columns: what happens on a Redis miss: nothing, single-flight inside each server, or a Redis lock shared by all four servers. L2-none, top left, is the baseline. Every step right or down changes exactly one switch. Everything in the strip at the bottom is identical in every run: load, timing, query cost, pool size, versions. We ran each configuration five times and report the median and the range.</aside>
+</section>

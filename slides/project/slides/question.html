@@ -1,0 +1,13 @@
+<section id="question">
+<p class="eyebrow">THE QUESTION</p>
+<p class="question">When a hot key expires under steady load across 4 servers, <span class="hl">how many queries reach the database</span> with and without an in-process cache layer, with and without request coalescing, and <span class="hl">how much latency does each add?</span></p>
+<div class="spacer"></div>
+<div class="chips">
+<div class="chip rise" style="--i:0"><p class="label">CHANGE</p><p class="text">L1 off / on × none, single-flight, Redis lock</p></div>
+<div class="chip rise" style="--i:1"><p class="label">NUMBER</p><p class="text">DB queries fired by one expiry (count)</p></div>
+<div class="chip rise" style="--i:2"><p class="label">COST</p><p class="text">Latency (ms), Redis commands, stale responses</p></div>
+</div>
+<p class="footer">C5 · Cache stampede</p>
+<p class="pageno"></p>
+<aside>[Member 1] This is the one question we answer. The change is two switches: whether there is an in-memory cache inside each server (L1), and what happens on a cache miss: nothing, single-flight, or a Redis lock. The number is how many database queries one expiry causes. The cost is latency in milliseconds, extra Redis commands, and stale responses.</aside>
+</section>
