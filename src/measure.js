@@ -30,7 +30,6 @@ const RUNS = Number(arg('runs', 5));
 const ONLY = arg('configs', null)?.split(',');
 const configs = ONLY ? CONFIGS.filter((c) => ONLY.includes(c.id)) : CONFIGS;
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const session = new Date().toISOString().replace(/[:.]/g, '-');
 const sessionDir = path.join(ROOT, 'results', session);
 fs.mkdirSync(sessionDir, { recursive: true });
@@ -122,9 +121,16 @@ async function runOne(cfg, rep) {
   clearTimeout(updateTimer);
   const redisCommands = (await totalCommands()) - cmd0;
 
-  const stats = await Promise.all(ports.map((p) => fetch(`http://127.0.0.1:${p}/stats`).then((r) => r.json())));
-  for (const c of instances) { c.removeAllListeners('exit'); c.kill(); }
-  await sleep(300);
+  // Use the existing IPC channels even when the load client has exhausted TCP ports.
+  const stats = await Promise.all(instances.map((child) => new Promise((resolve, reject) => {
+    child.once('exit', () => reject(new Error('instance exited before returning stats')));
+    child.once('message', resolve);
+    child.send('stats', (error) => { if (error) reject(error); });
+  })));
+  await Promise.all(instances.map((child) => new Promise((resolve) => {
+    child.once('exit', resolve);
+    child.disconnect();
+  })));
 
   const ctx = { t0, bench: BENCH, updateAtRelMs, redisCommands, maxSendLagMs: Math.round(loadResult.maxSendLagMs) };
   fs.writeFileSync(path.join(dir, 'server-stats.json'), JSON.stringify({ t0, stats }, null, 1));

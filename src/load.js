@@ -11,9 +11,11 @@ import { performance } from 'node:perf_hooks';
 
 const { t0, rate, durationMs, ports, outFile, timeoutMs } = JSON.parse(process.env.LOAD_ARGS);
 
-const agent = new http.Agent({ keepAlive: true, maxSockets: 1024 });
+// Per instance. Queue excess requests in the agent, with queue time included in latency.
+const agent = new http.Agent({ keepAlive: true, maxSockets: 128 });
 const out = zlib.createGzip();
-out.pipe(fs.createWriteStream(outFile));
+const file = fs.createWriteStream(outFile);
+out.pipe(file);
 
 const total = Math.round((rate * durationMs) / 1000);
 const gapMs = 1000 / rate;
@@ -56,11 +58,11 @@ function finish(rec) {
   out.write(JSON.stringify(rec) + '\n');
   done++;
   if (done === total) {
-    out.end(() => {
+    file.once('close', () => {
       agent.destroy();
       process.send?.({ done: true, total, maxSendLagMs: maxLag });
-      setTimeout(() => process.exit(0), 50);
     });
+    out.end();
   }
 }
 

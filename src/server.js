@@ -35,6 +35,13 @@ const pool = new pg.Pool({ connectionString: BENCH.pgUrl, max: BENCH.dbPoolSize 
 // ---- measurement state ----------------------------------------------------
 const dbLog = []; // { req, acq, end } epoch ms: asked for a connection, got it, query done
 const counts = { l1: 0, l2: 0, db: 0, sf: 0, lockwait: 0, lockTimeout: 0, errors: 0 };
+const snapshot = () => ({ instance: ID, l1: L1_ON, protect: PROTECT, counts, dbLog });
+if (process.send) {
+  process.on('disconnect', () => process.exit(0));
+  process.on('message', (message) => {
+    if (message === 'stats') process.send(snapshot());
+  });
+}
 
 // ---- L1 -------------------------------------------------------------------
 let l1 = null; // { value, expiresAt }
@@ -142,7 +149,7 @@ const server = http.createServer(async (req, res) => {
       res.end(`{"v":${v},"src":"${src}"}`);
     } else if (req.url === '/stats') {
       res.writeHead(200, { 'content-type': 'application/json' });
-      res.end(JSON.stringify({ instance: ID, l1: L1_ON, protect: PROTECT, counts, dbLog }));
+      res.end(JSON.stringify(snapshot()));
     } else if (req.url === '/health') {
       res.writeHead(200);
       res.end('ok');

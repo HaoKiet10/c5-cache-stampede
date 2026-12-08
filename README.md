@@ -43,7 +43,8 @@ When you are done: `docker compose down`.
 1. Removes this study's own keys from Redis and resets the product row to version 1.
 2. Starts 4 app instances (`src/server.js`) in one of the six configurations below.
 3. Puts the product in Redis with a TTL that ends exactly **12 s** after the load starts.
-4. Sends **1000 requests/s** for **20 s**, open loop, round-robin over the instances (`src/load.js`).
+4. Schedules **1000 requests/s** for **20 s**, open loop, round-robin over the instances (`src/load.js`).
+   The HTTP client reuses up to 128 sockets per instance. When all are busy, request latency includes the wait for a socket.
 5. At **4 s** updates the product in PostgreSQL and in Redis (keeping its TTL), to measure staleness.
 6. Collects every request (latency, which layer answered, which version) and every DB query
    (when it asked for a connection, got one, finished).
@@ -81,7 +82,8 @@ results/
 - **`port is already allocated`** on `docker compose up`: something else uses 56379 or 55432.
   Change the left-hand port in `docker-compose.yml` and set `REDIS_URL` / `PG_URL`
   (for example `REDIS_URL=redis://127.0.0.1:56380`).
-- **`EADDRINUSE` on 3101–3104**: an old instance is still running; stop stray `node` processes.
+- **`listen EADDRINUSE` on 3101–3104**: check which process owns the listening port before starting another benchmark.
+- **`connect EADDRINUSE` on Windows**: the client failed to allocate a local socket. Check the raw request logs for errors and allow closed connections to leave `TIME_WAIT` before repeating the run.
 - **`max send lag ms` is large (> 20)** in the table: the load generator could not keep its
   schedule; close other heavy programs and re-run. Latency numbers from such a run are not comparable.
 - On Windows PowerShell, do not pipe `npm run measure` into `Select-Object -First N`: it stops
