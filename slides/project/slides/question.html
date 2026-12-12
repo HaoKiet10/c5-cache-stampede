@@ -9,5 +9,5 @@
 </div>
 <p class="footer">C5 · Cache stampede</p>
 <p class="pageno"></p>
-<aside>[Member 1] Our question, in one line. We change two switches: an in-memory cache inside each server, called L1, on or off; and what happens on a Redis miss: nothing, single-flight, or a Redis lock. We measure how many database queries one expiry causes, and what it costs: latency, Redis commands and stale responses.</aside>
+<aside>[Member 1] To make that precise, here is the question in one line. We change two switches. First, an in-memory cache inside each server, called L1: on or off. Second, what a server does when Redis misses: nothing, single-flight, or a Redis lock. For each combination we count the database queries that one expiry causes, and we measure what the fix costs: latency, Redis commands and stale responses.</aside>
 </section>

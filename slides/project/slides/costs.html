@@ -8,5 +8,5 @@
 </div>
 <p class="footer">C5 · Cache stampede · medians of 5 runs, summary.md</p>
 <p class="pageno"></p>
-<aside>[Member 2] Each fix has a price. The lock adds about 28 milliseconds and 1,200 Redis commands, because waiting requests poll Redis. L1 serves stale data: 14 percent of responses were the old version, for almost 5 seconds after an update. And L1 alone does not cap the stampede: one request still waited over a second.</aside>
+<aside>[Member 2] Which brings us to the costs, because each fix has a price. The lock adds about 28 milliseconds and 1,200 Redis commands, because waiting requests poll Redis. L1 serves stale data: 14 percent of responses were the old version, for almost 5 seconds after an update. And L1 alone does not cap the stampede: one request still waited over a second. I'll hand back to my teammate to explain why L1 helped at all.</aside>
 </section>

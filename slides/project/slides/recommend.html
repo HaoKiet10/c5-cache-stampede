@@ -9,5 +9,5 @@
 <p class="dont"><b>When not to bother:</b> cheap queries, keys that are not hot, and data that must never be stale (no L1).</p>
 <p class="footer">C5 · Cache stampede · REPORT.md §5</p>
 <p class="pageno"></p>
-<aside>[Member 1] Our recommendation. Always add single-flight: it removed 98 percent of the stampede at no measurable cost. Add L1 if your data may be a few seconds stale. Add a Redis lock only when servers times query cost really hurts: with 4 servers it saved 3 queries for 28 milliseconds. And for cheap queries, or keys that are not hot, skip all of it.</aside>
+<aside>[Member 1] Putting the numbers and the costs together, here is our recommendation. Always add single-flight: it removed 98 percent of the stampede at no measurable cost. Add L1 if your data may be a few seconds stale. Add a Redis lock only when the number of servers times the query cost really hurts: with 4 servers it saved just 3 queries, for 28 milliseconds. And for cheap queries, or keys that are not hot, skip all of it.</aside>
 </section>

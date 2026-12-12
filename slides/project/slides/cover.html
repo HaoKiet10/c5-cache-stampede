@@ -9,5 +9,5 @@
 <div class="cstat rise" style="--i:2"><p class="cn good">1</p><p class="cl">with a Redis lock across servers</p></div>
 </div>
 <p class="small">23127078 · 23127116 · github.com/HaoKiet10/c5-cache-stampede</p>
-<aside>[Member 1] Hi, we are [team]. Our topic is C5: multi-layer caching and cache stampede. When a popular cached value expires, how many requests fall through to the database, and what does each fix cost? Short answer: 212 queries with no protection, 4 with single-flight, 1 with a Redis lock.</aside>
+<aside>[Member 1] Hi, we are [team], and our topic is C5: multi-layer caching and cache stampede. The question on this slide is simple: when one popular cached value expires, how many requests fall through to the database? With no protection, 212. In the next few minutes we show where that number comes from, and how two small fixes bring it down to 4, and then to 1.</aside>
 </section>

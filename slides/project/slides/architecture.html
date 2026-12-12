@@ -37,5 +37,5 @@
 </div>
 <p class="footer">C5 · Cache stampede · src/server.js, docker-compose.yml</p>
 <p class="pageno"></p>
-<aside>[Member 2] This is one request's path. The load generator sends 1000 requests a second, round-robin to four Node servers. First, each server checks its own L1 copy, which lives 5 seconds. On a miss it asks Redis, shared by all four; that is also where the lock lives. Only if Redis misses too does it query PostgreSQL, and then it writes the result back into Redis. The stampede happens on that orange arrow.</aside>
+<aside>[Member 2] All six configurations run on the same system, so here is the path one request takes. The load generator sends 1000 requests a second, round-robin to four Node servers. Each server first checks its own L1 copy, which lives 5 seconds. On a miss it asks Redis, which all four share, and which is also where the lock lives. Only if Redis misses too does it query PostgreSQL, and then it writes the result back into Redis. That orange arrow is where the stampede happens.</aside>
 </section>
