@@ -79,7 +79,7 @@ h3 { font-size: 36px; font-weight: 600; line-height: 1.2; }
 
 /* question */
 .question { font-size: 60px; font-weight: 600; line-height: 1.25; }
-.question .hl { color: var(--orange-text); }
+.question .hl { color: var(--orange-text); display: inline; padding: 0; border: 0; border-radius: 0; background: none; }
 .chips { display: flex; gap: 24px; }
 .chip { flex: 1; background: var(--paper2); border-radius: 16px; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; border-left: 8px solid var(--orange); }
 .chip .label { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 700; color: var(--orange-text); }
