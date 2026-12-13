@@ -110,12 +110,12 @@ was wrong, or where we changed or rejected what it proposed.
   inline. The six claimed marks in the self-assessment add up to 90/100. The recording itself was
   not reviewed.
 - **What we observed:** on the Ryzen 7 7730U laptop with Node 22.16.0, the quick check
-  (`results/2026-12-13T05-02-17-647Z/`, local output) completed all six configurations with
+  (`results/2026-12-13T05-02-17-647Z/`) completed all six configurations with
   120,000 requests, zero request errors and zero lock timeouts. DB query counts were
   204 / 4 / 1 without L1 and 59 / 1 / 1 with L1.
 - **Limit:** maximum send lag was 61 ms. Two of six runs exceeded the README's 20 ms comparison
   threshold, so this is a functional check. A prior full run of the fixed harness on the same
-  laptop (`results/2026-12-08T08-10-15-432Z/`, local output) also completed all 30 runs with
+  laptop (`results/2026-12-08T08-10-15-432Z/`) also completed all 30 runs with
   zero request errors, but 19 of 30 runs exceeded 20 ms and maximum lag reached 2,423 ms.
   These sessions verify completion with the fixed harness. They leave the tail-latency comparison
   on that laptop unresolved.
