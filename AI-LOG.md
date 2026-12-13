@@ -5,7 +5,7 @@
 | Tool | Used for |
 |---|---|
 | Claude Code (model: Claude Opus 5.5), desktop app | Choosing and narrowing the question; designing the 2 × 3 experiment; writing `src/` (server, load generator, runner, analysis), `docker-compose.yml`, README.md and first drafts of REPORT.md and the slides; looking up versions |
-| *(team: add any other tool you used, e.g. for slides or the recording, or write "Tool: none")* | |
+| OpenAI Codex, desktop app | Diagnosed the Windows benchmark failure, changed the load harness, and checked the updated project and slide export on 2026-12-13 |
 
 Everything the assistant wrote was run and checked by us. The entries below are the places where it
 was wrong, or where we changed or rejected what it proposed.
@@ -82,8 +82,8 @@ was wrong, or where we changed or rejected what it proposed.
   `connect EADDRINUSE 127.0.0.1:3101` in `src/measure.js` while fetching `/stats`.
 - **How we caught it:** by re-running the study on a second machine before turning it in, as a
   grader or the red team would. The `lag` and `err` columns showed the numbers were invalid before the
-  crash. `connect EADDRINUSE` on an *outgoing* connection means Windows had no free local port, not
-  that another program held port 3101. The likely cause: every run starts a new load process with up
+  crash. `connect EADDRINUSE` occurred while Windows was opening an outgoing connection to port
+  3101. Local TCP port exhaustion was a plausible cause: every run starts a new load process with up
   to 1,024 sockets per instance; when it exits, Windows keeps each closed socket's port reserved for
   a few minutes, so reserved ports piled up across runs. *(We did not count the reserved ports,
   so this cause is likely but not confirmed; it also does not fully explain why the stall began as
@@ -99,4 +99,23 @@ was wrong, or where we changed or rejected what it proposed.
   against 212 [207–219] / 4 / 1 and 55 [54–58] / 1 / 1 reported. Latencies moved by a few percent,
   and some fall just outside the reported ranges (for example `L1L2-none` max 1074 ms against
   1035–1057 ms). Windows was also updated between the two sessions (build 26200 → 26300), so that
-  shift cannot be put down to the fix alone. The second laptop has not been re-run yet.
+  shift cannot be put down to the fix alone. See entry 10 for the checks on the second laptop.
+
+### 10. Follow-up: the fixed harness on the second laptop (2026-12-13)
+
+- **What Codex did:** fast-forwarded `main` from `67b25f4` to `f517538`, checked JavaScript
+  syntax and installed dependency versions, and ran `npm run measure:quick` against the Compose
+  Redis and PostgreSQL services. The pulled changes were to the slide and talk materials and the
+  self-assessment. Codex inspected page 2 of the exported PDF and confirmed the highlights appear
+  inline. The six claimed marks in the self-assessment add up to 90/100. The recording itself was
+  not reviewed.
+- **What we observed:** on the Ryzen 7 7730U laptop with Node 22.16.0, the quick check
+  (`results/2026-12-13T05-02-17-647Z/`, local output) completed all six configurations with
+  120,000 requests, zero request errors and zero lock timeouts. DB query counts were
+  204 / 4 / 1 without L1 and 59 / 1 / 1 with L1.
+- **Limit:** maximum send lag was 61 ms. Two of six runs exceeded the README's 20 ms comparison
+  threshold, so this is a functional check. A prior full run of the fixed harness on the same
+  laptop (`results/2026-12-08T08-10-15-432Z/`, local output) also completed all 30 runs with
+  zero request errors, but 19 of 30 runs exceeded 20 ms and maximum lag reached 2,423 ms.
+  These sessions verify completion with the fixed harness. They leave the tail-latency comparison
+  on that laptop unresolved.
