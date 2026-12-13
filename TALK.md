@@ -2,7 +2,7 @@
 
 Recorded talk (at most 8 minutes, viewable by anyone with the link): **https://youtu.be/037FdsDmfUo** (unlisted, 7:14)
 
-Slides: [slides.pdf](slides.pdf) · Script: [slides/SCRIPT.md](slides/SCRIPT.md) (the same words are each slide's speaker notes; about 6½ minutes read aloud) · Vietnamese: [slides/SCRIPT.vi.md](slides/SCRIPT.vi.md)
+Slides: [slides.pdf](slides.pdf)
 
 | Part | Slides | Speaker | Time in the recording |
 |---|---|---|---|
