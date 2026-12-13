@@ -1,0 +1,56 @@
+{
+  "config": {
+    "id": "L2-singleflight",
+    "l1": false,
+    "protect": "singleflight"
+  },
+  "rep": 3,
+  "t0": 1796717802366,
+  "updateAtRelMs": 4020,
+  "redisCommands": 20006,
+  "maxSendLagMs": 17,
+  "result": {
+    "requests": 20000,
+    "errors": 0,
+    "lockTimeouts": 0,
+    "src": {
+      "l1": 0,
+      "l2": 19777,
+      "db": 4,
+      "sf": 219,
+      "lockwait": 0
+    },
+    "l1HitPct": 0,
+    "l2HitPct": 98.89,
+    "dbQueries": 4,
+    "dbQueriesPerInstance": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "peakDbRunning": 4,
+    "peakDbDemand": 4,
+    "firstDbAtMs": 12240,
+    "lastDbEndMs": 12456,
+    "latencyAll": {
+      "n": 20000,
+      "p50": 1.7,
+      "p95": 3.2,
+      "p99": 39.5,
+      "max": 225.1
+    },
+    "latencyAfterExpiry": {
+      "n": 8000,
+      "p50": 1.9,
+      "p95": 3.2,
+      "p99": 156.7,
+      "max": 225.1
+    },
+    "slowRequests": 139,
+    "staleResponses": 0,
+    "staleWindowMs": 0,
+    "redisCommands": 20006,
+    "maxSendLagMs": 17
+  }
+}

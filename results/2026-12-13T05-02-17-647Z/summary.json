@@ -1,0 +1,991 @@
+{
+  "meta": {
+    "session": "2026-12-13T05-02-17-647Z",
+    "startedAt": "2026-12-13T05:02:17.847Z",
+    "runs": 1,
+    "configs": [
+      "L2-none",
+      "L2-singleflight",
+      "L2-lock",
+      "L1L2-none",
+      "L1L2-singleflight",
+      "L1L2-lock"
+    ],
+    "bench": {
+      "instances": 4,
+      "basePort": 3101,
+      "rate": 1000,
+      "durationMs": 20000,
+      "updateAtMs": 4000,
+      "expireAtMs": 12000,
+      "l1TtlMs": 5000,
+      "l1Stagger": true,
+      "l2TtlMs": 30000,
+      "dbDelayMs": 200,
+      "dbPoolSize": 10,
+      "lockTtlMs": 3000,
+      "lockPollMs": 25,
+      "lockWaitMaxMs": 3000,
+      "requestTimeoutMs": 10000,
+      "redisUrl": "redis://127.0.0.1:56379",
+      "pgUrl": "postgres://bench:bench@127.0.0.1:55432/bench",
+      "cacheKey": "product:1"
+    },
+    "machine": {
+      "platform": "Windows_NT 10.0.26300 x64",
+      "cpu": "AMD Ryzen 7 7730U with Radeon Graphics         ",
+      "logicalCpus": 16,
+      "memGB": 15
+    },
+    "versions": {
+      "node": "v22.16.0",
+      "redis": "8.10.3",
+      "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+      "docker": "28.3.2",
+      "npmRedis": "6.4.0",
+      "npmPg": "8.23.1"
+    }
+  },
+  "table": {
+    "DB queries": {
+      "L2-none": {
+        "median": 204,
+        "min": 204,
+        "max": 204,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 59,
+        "min": 59,
+        "max": 59,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      }
+    },
+    "peak DB demand": {
+      "L2-none": {
+        "median": 204,
+        "min": 204,
+        "max": 204,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 59,
+        "min": 59,
+        "max": 59,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "digits": 0
+      }
+    },
+    "slow requests (>100 ms)": {
+      "L2-none": {
+        "median": 204,
+        "min": 204,
+        "max": 204,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 139,
+        "min": 139,
+        "max": 139,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 158,
+        "min": 158,
+        "max": 158,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 59,
+        "min": 59,
+        "max": 59,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 32,
+        "min": 32,
+        "max": 32,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 35,
+        "min": 35,
+        "max": 35,
+        "digits": 0
+      }
+    },
+    "L1 hit %": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 99.44,
+        "min": 99.44,
+        "max": 99.44,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 99.42,
+        "min": 99.42,
+        "max": 99.42,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 99.4,
+        "min": 99.4,
+        "max": 99.4,
+        "digits": 1
+      }
+    },
+    "L2 hit %": {
+      "L2-none": {
+        "median": 98.98,
+        "min": 98.98,
+        "max": 98.98,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 98.93,
+        "min": 98.93,
+        "max": 98.93,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 98.95,
+        "min": 98.95,
+        "max": 98.95,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 47.79,
+        "min": 47.79,
+        "max": 47.79,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 50.43,
+        "min": 50.43,
+        "max": 50.43,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 53.33,
+        "min": 53.33,
+        "max": 53.33,
+        "digits": 1
+      }
+    },
+    "p50 ms (after expiry)": {
+      "L2-none": {
+        "median": 1.2,
+        "min": 1.2,
+        "max": 1.2,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 1.9,
+        "min": 1.9,
+        "max": 1.9,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 1.6,
+        "min": 1.6,
+        "max": 1.6,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 1.1,
+        "min": 1.1,
+        "max": 1.1,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 1.1,
+        "min": 1.1,
+        "max": 1.1,
+        "digits": 1
+      }
+    },
+    "p95 ms (after expiry)": {
+      "L2-none": {
+        "median": 2.9,
+        "min": 2.9,
+        "max": 2.9,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 3.1,
+        "min": 3.1,
+        "max": 3.1,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 1.7,
+        "min": 1.7,
+        "max": 1.7,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 1.8,
+        "min": 1.8,
+        "max": 1.8,
+        "digits": 1
+      }
+    },
+    "p99 ms (after expiry)": {
+      "L2-none": {
+        "median": 670.6,
+        "min": 670.6,
+        "max": 670.6,
+        "digits": 1
+      },
+      "L2-singleflight": {
+        "median": 152,
+        "min": 152,
+        "max": 152,
+        "digits": 1
+      },
+      "L2-lock": {
+        "median": 179.7,
+        "min": 179.7,
+        "max": 179.7,
+        "digits": 1
+      },
+      "L1L2-none": {
+        "median": 11.3,
+        "min": 11.3,
+        "max": 11.3,
+        "digits": 1
+      },
+      "L1L2-singleflight": {
+        "median": 2.7,
+        "min": 2.7,
+        "max": 2.7,
+        "digits": 1
+      },
+      "L1L2-lock": {
+        "median": 2.9,
+        "min": 2.9,
+        "max": 2.9,
+        "digits": 1
+      }
+    },
+    "max ms (after expiry)": {
+      "L2-none": {
+        "median": 986.2,
+        "min": 986.2,
+        "max": 986.2,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 221.5,
+        "min": 221.5,
+        "max": 221.5,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 248.1,
+        "min": 248.1,
+        "max": 248.1,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 1086.1,
+        "min": 1086.1,
+        "max": 1086.1,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 219.9,
+        "min": 219.9,
+        "max": 219.9,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 248.9,
+        "min": 248.9,
+        "max": 248.9,
+        "digits": 0
+      }
+    },
+    "p50 ms (whole run)": {
+      "L2-none": {
+        "median": 1.6,
+        "min": 1.6,
+        "max": 1.6,
+        "digits": 2
+      },
+      "L2-singleflight": {
+        "median": 1.8,
+        "min": 1.8,
+        "max": 1.8,
+        "digits": 2
+      },
+      "L2-lock": {
+        "median": 1.8,
+        "min": 1.8,
+        "max": 1.8,
+        "digits": 2
+      },
+      "L1L2-none": {
+        "median": 1.7,
+        "min": 1.7,
+        "max": 1.7,
+        "digits": 2
+      },
+      "L1L2-singleflight": {
+        "median": 1.2,
+        "min": 1.2,
+        "max": 1.2,
+        "digits": 2
+      },
+      "L1L2-lock": {
+        "median": 1.2,
+        "min": 1.2,
+        "max": 1.2,
+        "digits": 2
+      }
+    },
+    "Redis commands": {
+      "L2-none": {
+        "median": 20206,
+        "min": 20206,
+        "max": 20206,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 20006,
+        "min": 20006,
+        "max": 20006,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 21213,
+        "min": 21213,
+        "max": 21213,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 174,
+        "min": 174,
+        "max": 174,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 118,
+        "min": 118,
+        "max": 118,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 422,
+        "min": 422,
+        "max": 422,
+        "digits": 0
+      }
+    },
+    "stale responses": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 2894,
+        "min": 2894,
+        "max": 2894,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 2885,
+        "min": 2885,
+        "max": 2885,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 2888,
+        "min": 2888,
+        "max": 2888,
+        "digits": 0
+      }
+    },
+    "stale window ms": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 4761,
+        "min": 4761,
+        "max": 4761,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 4753,
+        "min": 4753,
+        "max": 4753,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 4763,
+        "min": 4763,
+        "max": 4763,
+        "digits": 0
+      }
+    },
+    "errors": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      }
+    },
+    "lock timeouts": {
+      "L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "digits": 0
+      }
+    },
+    "max send lag ms": {
+      "L2-none": {
+        "median": 61,
+        "min": 61,
+        "max": 61,
+        "digits": 0
+      },
+      "L2-singleflight": {
+        "median": 20,
+        "min": 20,
+        "max": 20,
+        "digits": 0
+      },
+      "L2-lock": {
+        "median": 16,
+        "min": 16,
+        "max": 16,
+        "digits": 0
+      },
+      "L1L2-none": {
+        "median": 60,
+        "min": 60,
+        "max": 60,
+        "digits": 0
+      },
+      "L1L2-singleflight": {
+        "median": 15,
+        "min": 15,
+        "max": 15,
+        "digits": 0
+      },
+      "L1L2-lock": {
+        "median": 15,
+        "min": 15,
+        "max": 15,
+        "digits": 0
+      }
+    }
+  },
+  "perRun": {
+    "L2-none": {
+      "config": {
+        "id": "L2-none",
+        "l1": false,
+        "protect": "none"
+      },
+      "n": 1,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19796,
+            "db": 204,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.98,
+          "dbQueries": 204,
+          "dbQueriesPerInstance": [
+            51,
+            51,
+            51,
+            51
+          ],
+          "peakDbRunning": 40,
+          "peakDbDemand": 204,
+          "firstDbAtMs": 12005,
+          "lastDbEndMs": 13190,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.6,
+            "p95": 10.1,
+            "p99": 219,
+            "max": 986.2
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.2,
+            "p95": 2.9,
+            "p99": 670.6,
+            "max": 986.2
+          },
+          "slowRequests": 204,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20206,
+          "maxSendLagMs": 61
+        }
+      ]
+    },
+    "L2-singleflight": {
+      "config": {
+        "id": "L2-singleflight",
+        "l1": false,
+        "protect": "singleflight"
+      },
+      "n": 1,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19786,
+            "db": 4,
+            "sf": 210,
+            "lockwait": 0
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.93,
+          "dbQueries": 4,
+          "dbQueriesPerInstance": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "peakDbRunning": 4,
+          "peakDbDemand": 4,
+          "firstDbAtMs": 12007,
+          "lastDbEndMs": 12240,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.8,
+            "p95": 3.1,
+            "p99": 44.9,
+            "max": 221.5
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 2,
+            "p95": 3,
+            "p99": 152,
+            "max": 221.5
+          },
+          "slowRequests": 139,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 20006,
+          "maxSendLagMs": 20
+        }
+      ]
+    },
+    "L2-lock": {
+      "config": {
+        "id": "L2-lock",
+        "l1": false,
+        "protect": "lock"
+      },
+      "n": 1,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 0,
+            "l2": 19791,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 208
+          },
+          "l1HitPct": 0,
+          "l2HitPct": 98.95,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12071,
+          "lastDbEndMs": 12286,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.8,
+            "p95": 3.2,
+            "p99": 32.7,
+            "max": 248.1
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.9,
+            "p95": 3.1,
+            "p99": 179.7,
+            "max": 248.1
+          },
+          "slowRequests": 158,
+          "staleResponses": 0,
+          "staleWindowMs": 0,
+          "redisCommands": 21213,
+          "maxSendLagMs": 16
+        }
+      ]
+    },
+    "L1L2-none": {
+      "config": {
+        "id": "L1L2-none",
+        "l1": true,
+        "protect": "none"
+      },
+      "n": 1,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19887,
+            "l2": 54,
+            "db": 59,
+            "sf": 0,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.44,
+          "l2HitPct": 47.79,
+          "dbQueries": 59,
+          "dbQueriesPerInstance": [
+            0,
+            59,
+            0,
+            0
+          ],
+          "peakDbRunning": 10,
+          "peakDbDemand": 59,
+          "firstDbAtMs": 12557,
+          "lastDbEndMs": 13843,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.7,
+            "p95": 4.2,
+            "p99": 21.8,
+            "max": 1086.1
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.6,
+            "p95": 4,
+            "p99": 11.3,
+            "max": 1086.1
+          },
+          "slowRequests": 59,
+          "staleResponses": 2894,
+          "staleWindowMs": 4761,
+          "redisCommands": 174,
+          "maxSendLagMs": 60
+        }
+      ]
+    },
+    "L1L2-singleflight": {
+      "config": {
+        "id": "L1L2-singleflight",
+        "l1": true,
+        "protect": "singleflight"
+      },
+      "n": 1,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19885,
+            "l2": 58,
+            "db": 1,
+            "sf": 56,
+            "lockwait": 0
+          },
+          "l1HitPct": 99.42,
+          "l2HitPct": 50.43,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12541,
+          "lastDbEndMs": 12757,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.2,
+            "p95": 2.1,
+            "p99": 3.6,
+            "max": 219.9
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.1,
+            "p95": 1.7,
+            "p99": 2.7,
+            "max": 219.9
+          },
+          "slowRequests": 32,
+          "staleResponses": 2885,
+          "staleWindowMs": 4753,
+          "redisCommands": 118,
+          "maxSendLagMs": 15
+        }
+      ]
+    },
+    "L1L2-lock": {
+      "config": {
+        "id": "L1L2-lock",
+        "l1": true,
+        "protect": "lock"
+      },
+      "n": 1,
+      "runs": [
+        {
+          "run": "run1",
+          "requests": 20000,
+          "errors": 0,
+          "lockTimeouts": 0,
+          "src": {
+            "l1": 19880,
+            "l2": 64,
+            "db": 1,
+            "sf": 0,
+            "lockwait": 55
+          },
+          "l1HitPct": 99.4,
+          "l2HitPct": 53.33,
+          "dbQueries": 1,
+          "dbQueriesPerInstance": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "peakDbRunning": 1,
+          "peakDbDemand": 1,
+          "firstDbAtMs": 12541,
+          "lastDbEndMs": 12755,
+          "latencyAll": {
+            "n": 20000,
+            "p50": 1.2,
+            "p95": 2,
+            "p99": 3.7,
+            "max": 248.9
+          },
+          "latencyAfterExpiry": {
+            "n": 8000,
+            "p50": 1.1,
+            "p95": 1.8,
+            "p99": 2.9,
+            "max": 248.9
+          },
+          "slowRequests": 35,
+          "staleResponses": 2888,
+          "staleWindowMs": 4763,
+          "redisCommands": 422,
+          "maxSendLagMs": 15
+        }
+      ]
+    }
+  }
+}

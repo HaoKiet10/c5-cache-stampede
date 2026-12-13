@@ -1,0 +1,71 @@
+{
+ "t0": 1796717096142,
+ "stats": [
+  {
+   "instance": 0,
+   "l1": true,
+   "protect": "lock",
+   "counts": {
+    "l1": 4979,
+    "l2": 21,
+    "db": 0,
+    "sf": 0,
+    "lockwait": 0,
+    "lockTimeout": 0,
+    "errors": 0
+   },
+   "dbLog": []
+  },
+  {
+   "instance": 1,
+   "l1": true,
+   "protect": "lock",
+   "counts": {
+    "l1": 4926,
+    "l2": 18,
+    "db": 1,
+    "sf": 0,
+    "lockwait": 55,
+    "lockTimeout": 0,
+    "errors": 0
+   },
+   "dbLog": [
+    {
+     "req": 1796717108713,
+     "acq": 1796717108724,
+     "end": 1796717108929
+    }
+   ]
+  },
+  {
+   "instance": 2,
+   "l1": true,
+   "protect": "lock",
+   "counts": {
+    "l1": 4981,
+    "l2": 19,
+    "db": 0,
+    "sf": 0,
+    "lockwait": 0,
+    "lockTimeout": 0,
+    "errors": 0
+   },
+   "dbLog": []
+  },
+  {
+   "instance": 3,
+   "l1": true,
+   "protect": "lock",
+   "counts": {
+    "l1": 4982,
+    "l2": 18,
+    "db": 0,
+    "sf": 0,
+    "lockwait": 0,
+    "lockTimeout": 0,
+    "errors": 0
+   },
+   "dbLog": []
+  }
+ ]
+}
